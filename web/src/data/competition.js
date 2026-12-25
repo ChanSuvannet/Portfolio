@@ -1,8 +1,8 @@
-import act1 from '/src/assets/image/competition/act_1.jpg';
-import act2 from '/src/assets/image/competition/act_2.jpg';
-import act3 from '/src/assets/image/competition/act_3.jpg';
-import techno2025 from '/src/assets/image/competition/techno_2025.jpg';
-import techno2025_2 from '/src/assets/image/competition/techno_2025_2.jpg';
+import act1 from '/src/assets/image/competition/act_1.webp';
+import act2 from '/src/assets/image/competition/act_2.webp';
+import act3 from '/src/assets/image/competition/act_3.webp';
+import techno2025 from '/src/assets/image/competition/techno_2025.webp';
+import techno2025_2 from '/src/assets/image/competition/techno_2025_2.webp';
 
 export const competitionData = [
   {
@@ -10,8 +10,6 @@ export const competitionData = [
     event: "Digital Startup",
     description: "Geek Agent",
     badge: "Participant",
-    color: "from-cyan-500 to-blue-500",
-    glow: "rgba(6,182,212,0.25)",
     images: [act1, act2, act3],
   },
   {
@@ -19,8 +17,6 @@ export const competitionData = [
     event: "University Innovation",
     description: "Volunteer",
     badge: "Volunteer",
-    color: "from-purple-500 to-pink-500",
-    glow: "rgba(139,92,246,0.25)",
     images: [techno2025, techno2025_2],
   },
 ];

@@ -1,192 +1,114 @@
-import { motion } from "framer-motion";
-import Profile from "/src/assets/image/image.png";
-import Discord from "/src/assets/svg/discord.svg";
-import GitHub from "/src/assets/svg/github.svg";
-import LinkIn from "/src/assets/svg/icons8-linkedin.svg";
-import Mail from "/src/assets/svg/mail.svg";
+import { IconArrowDown, IconBrandTelegram } from "@tabler/icons-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import BeamReveal from "../../components/BeamReveal";
+import HeroSky from "../../components/HeroSky";
+import { TELEGRAM_URL, contactLinks, externalProps, photo } from "../../data/profile";
+import { EASE, rise, stagger } from "../../utils/motion";
 
-const SocialLink = ({ href, src, alt, delay = 0 }) => (
-  <motion.a
-    href={href}
-    target={href.startsWith("mailto") ? undefined : "_blank"}
-    rel="noopener noreferrer"
-    initial={{ opacity: 0, y: 10 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay, duration: 0.4 }}
-    whileHover={{ y: -2 }}
-    className="p-2.5 rounded-xl border border-gray-200 bg-white hover:border-blue-200 hover:bg-blue-50 transition-all duration-200 shadow-sm"
-    aria-label={alt}
+const letter = {
+  hidden: { y: "115%" },
+  shown: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+};
+
+// Each letter rises from behind the baseline. The letters are drawn with CSS,
+// so search engines and screen readers read one plain name.
+const Name = () => (
+  <motion.h1
+    id="home-heading"
+    variants={stagger(0.03)}
+    className="mt-3 text-5xl font-semibold leading-none tracking-tighter sm:text-6xl lg:text-7xl"
   >
-    <img src={src} alt={alt} className="w-4 h-4 opacity-60" />
-  </motion.a>
-);
-
-const HomeComponent = () => (
-  <div className="relative min-h-screen flex flex-col items-center justify-center bg-white px-4 overflow-hidden">
-    {/* Subtle dot grid */}
-    <div
-      className="absolute inset-0 pointer-events-none"
-      style={{
-        backgroundImage: "radial-gradient(#e5e7eb 1.2px, transparent 1.2px)",
-        backgroundSize: "28px 28px",
-        opacity: 0.65,
-      }}
-    />
-    {/* Bottom gradient fade */}
-    <div
-      className="absolute bottom-0 inset-x-0 h-40 pointer-events-none"
-      style={{ background: "linear-gradient(to bottom, transparent, #ffffff)" }}
-    />
-
-    <div className="relative z-10 flex flex-col items-center text-center max-w-xl mx-auto">
-      {/* Avatar */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          delay: 0.1,
-          duration: 0.5,
-          type: "spring",
-          stiffness: 120,
-        }}
-        className="mb-7"
-      >
-        <div className="w-28 h-28 rounded-full ring-4 ring-blue-100 ring-offset-4 ring-offset-white overflow-hidden shadow-md">
-          <img
-            src={Profile}
-            alt="Chan Suvannet"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </motion.div>
-
-      {/* Name */}
-      <motion.h1
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-        className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-2"
-      >
-        Chan Suvannet
-      </motion.h1>
-
-      {/* Role */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-lg font-semibold text-blue-600 mb-4"
-      >
-        Full Stack Developer
-      </motion.p>
-
-      {/* Bio */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4, duration: 0.5 }}
-        className="text-base text-gray-500 leading-relaxed mb-8"
-      >
-        Building scalable web systems, clean REST APIs, and reliable backend
-        services. Based in Phnom Penh, Cambodia.
-      </motion.p>
-
-      {/* Social links */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="flex items-center gap-2 mb-8"
-      >
-        <SocialLink
-          href="https://github.com/ChanSuvannet/"
-          src={GitHub}
-          alt="GitHub"
-          delay={0.5}
-        />
-        <SocialLink
-          href="https://www.linkedin.com/in/chan-suvannet-63865224a/"
-          src={LinkIn}
-          alt="LinkedIn"
-          delay={0.55}
-        />
-        <SocialLink
-          href="https://discordapp.com/users/suvannet"
-          src={Discord}
-          alt="Discord"
-          delay={0.6}
-        />
-        <SocialLink
-          href="mailto:suvannetchan@gmail.com"
-          src={Mail}
-          alt="Email"
-          delay={0.65}
-        />
-      </motion.div>
-
-      {/* CTA buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7, duration: 0.4 }}
-        className="flex flex-col sm:flex-row items-center gap-3"
-      >
-        <a
-          href="/#projects"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm"
-        >
-          View Projects
-          <svg
-            className="w-3.5 h-3.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17 8l4 4m0 0l-4 4m4-4H3"
-            />
-          </svg>
-        </a>
-        {/* Contact Me BY Telegram */}
-        <a
-          href="https://t.me/chan_suvannet"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-gray-700 bg-white border border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all"
-        >
-          Contact Me
-        </a>
-      </motion.div>
-    </div>
-
-    {/* Scroll indicator */}
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 1.2 }}
-      className="absolute bottom-8 flex flex-col items-center gap-1.5"
-    >
-      <span className="text-xs text-gray-400 tracking-widest uppercase">
-        Scroll
+    <span className="sr-only">Chan Suvannet</span>
+    {["Chan", "Suvannet"].map((word, w) => (
+      <span key={word} aria-hidden="true">
+        {w > 0 && " "}
+        <span className="-mb-[0.1em] inline-block overflow-hidden whitespace-nowrap pb-[0.1em] pr-[0.06em]">
+          {[...word].map((char, i) => (
+            <motion.span key={i} variants={letter} data-letter={char} className="inline-block before:content-[attr(data-letter)]" />
+          ))}
+        </span>
       </span>
-      <svg
-        className="w-4 h-4 text-gray-400 animate-bounce"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={1.5}
-          d="M19 9l-7 7-7-7"
-        />
-      </svg>
-    </motion.div>
-  </div>
+    ))}
+  </motion.h1>
 );
 
-export default HomeComponent;
+// The portrait drifts slightly slower than the page as you scroll.
+const Portrait = () => {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "6%"]);
+
+  return (
+    <div ref={ref}>
+      <BeamReveal delay={0.15}>
+        <div className="overflow-hidden rounded bg-surface">
+          <motion.div
+            initial={reduced ? false : { scale: 1.14 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.8, ease: EASE, delay: 0.15 }}
+          >
+            <motion.img
+              style={reduced ? undefined : { y }}
+              {...photo}
+              width="1086"
+              height="1448"
+              alt="Portrait of Chan Suvannet"
+              className="h-auto w-full"
+            />
+          </motion.div>
+        </div>
+      </BeamReveal>
+    </div>
+  );
+};
+
+const Home = () => (
+  <section id="home" aria-labelledby="home-heading" className="relative isolate overflow-hidden">
+    <HeroSky />
+    <motion.div
+      initial="hidden"
+      animate="shown"
+      className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 md:grid-cols-[1.25fr_1fr] lg:gap-20"
+    >
+      <motion.div variants={stagger(0.11, 0.1)}>
+        <motion.p variants={rise} className="text-muted">AI &amp; Software Engineer</motion.p>
+        <Name />
+        <motion.p variants={rise} className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+          Building AI-powered tools, scalable web systems, and reliable backend
+          services. Based in Phnom Penh, Cambodia.
+        </motion.p>
+
+        <motion.div variants={rise} className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a
+            href="/#projects"
+            className="group inline-flex items-center gap-2 rounded bg-ink px-6 py-3 text-sm font-medium text-page transition hover:opacity-85 active:scale-[0.97]"
+          >
+            View projects
+            <IconArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" stroke={1.75} aria-hidden="true" />
+          </a>
+          <a href={TELEGRAM_URL} {...externalProps(TELEGRAM_URL)} className="group/link inline-flex items-center gap-2 py-3 text-sm font-medium">
+            <IconBrandTelegram className="icon-lift h-5 w-5" stroke={1.5} aria-hidden="true" />
+            Contact me
+          </a>
+        </motion.div>
+
+        <motion.ul variants={rise} className="mt-12 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {contactLinks.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <a href={href} {...externalProps(href)} className="group/link inline-flex items-center gap-2 py-2 text-subtle transition-colors hover:text-ink">
+                <Icon className="icon-lift h-[18px] w-[18px]" stroke={1.5} aria-hidden="true" />
+                {label}
+              </a>
+            </li>
+          ))}
+        </motion.ul>
+      </motion.div>
+
+      <Portrait />
+    </motion.div>
+  </section>
+);
+
+export default Home;

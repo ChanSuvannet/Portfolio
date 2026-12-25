@@ -1,163 +1,119 @@
-/* ─────────────────────────────────────────────────
-   Portfolio — Light Mode Design System
-   ───────────────────────────────────────────────── */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap');
-
-/* ── Variables ─────────────────────────────────── */
+/* Portfolio colours, sampled from the portrait photo.
+   Change a colour here and every section follows, in light and dark mode. */
 :root {
-  --accent:       #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-light: #eff6ff;
-
-  --text-primary:   #111827;
-  --text-secondary: #6b7280;
-  --text-muted:     #9ca3af;
-
-  --bg-page:    #ffffff;
-  --bg-surface: #f9fafb;
-  --border:     #e5e7eb;
-
-  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -4px rgba(0,0,0,0.05);
+  color-scheme: light;
+  --page: 255 255 255;
+  --surface: 244 242 241;
+  --line: 226 222 220;
+  --ink: 27 26 26;
+  --muted: 85 80 78;
+  --subtle: 114 108 105;
 }
 
-/* ── Reset ─────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
+.dark {
+  color-scheme: dark;
+  --page: 27 26 26;
+  --surface: 42 40 40;
+  --line: 62 58 57;
+  --ink: 245 243 242;
+  --muted: 190 184 181;
+  --subtle: 156 150 147;
+}
 
 html {
+  position: relative; /* lets scroll-linked motion measure positions correctly */
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-  overflow-x: hidden;
+  scroll-padding-top: 64px;
 }
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: var(--bg-page);
-  color: var(--text-primary);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
-#root {
-  background: var(--bg-page);
-  min-height: 100vh;
-  overflow-x: hidden;
+/* Sections take focus after a menu jump so keyboard users continue from there. */
+section[tabindex="-1"]:focus { outline: none; }
+
+/* Theme change: the new colours open as a circle from the button (see ThemeToggle.jsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* ── Typography ────────────────────────────────── */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.025em;
+/* Hero sky (see HeroSky.jsx): stars, a moon and shooting stars at night, birds by day. */
+.sky { content-visibility: auto; } /* rests while it is off screen */
+.loading .sky-night { opacity: 0; } /* the loading page's stars land here first */
+.sky-night {
+  transition: opacity 0.4s;
+  /* Fainter behind the introduction, so the text stays easy to read. */
+  -webkit-mask-image: linear-gradient(#000 4%, rgb(0 0 0 / 0.15) 9%, rgb(0 0 0 / 0.15) 44%, #000 52%);
+  mask-image: linear-gradient(#000 4%, rgb(0 0 0 / 0.15) 9%, rgb(0 0 0 / 0.15) 44%, #000 52%);
 }
 
-p {
-  font-family: 'Inter', -apple-system, sans-serif;
-  line-height: 1.7;
-  color: var(--text-secondary);
+@media (min-width: 768px) {
+  .sky-night {
+    -webkit-mask-image: radial-gradient(32% 40% at 30% 54%, rgb(0 0 0 / 0.2) 60%, #000);
+    mask-image: radial-gradient(32% 40% at 30% 54%, rgb(0 0 0 / 0.2) 60%, #000);
+  }
 }
 
-/* ── Section Labels ────────────────────────────── */
-.section-subtitle,
-.section-label {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-family: 'Inter', sans-serif;
+.sky-moon {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  box-shadow: inset -0.2em 0.085em 0 0 rgb(var(--ink));
+  filter: drop-shadow(0 0 0.24em rgb(var(--ink) / 0.45));
 }
 
-.section-title {
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.03em;
-  background: none !important;
-  -webkit-text-fill-color: var(--text-primary) !important;
+.sky-star { animation: sky-star 4s ease-in-out infinite; }
+.sky-shooting { opacity: 0; animation: sky-shooting 18s ease-out infinite; }
+.sky-birds { transform: translate(-12vw, 30px); animation: sky-birds 36s linear 2s infinite; }
+.sky-wing { transform-box: fill-box; transform-origin: center 70%; animation: sky-wing 0.55s ease-in-out infinite; }
+
+@keyframes sky-star {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
-/* ── Cards ─────────────────────────────────────── */
-.card,
-.glass-card {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+@keyframes sky-shooting {
+  0% { opacity: 0; transform: rotate(18deg) translateX(0) scaleX(0.3); }
+  3% { opacity: 1; }
+  10%, 100% { opacity: 0; transform: rotate(18deg) translateX(360px) scaleX(1); }
 }
 
-.card:hover,
-.glass-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: #d1d5db;
+@keyframes sky-birds {
+  0% { transform: translate(-12vw, 30px); }
+  50%, 100% { transform: translate(110vw, -20px); }
 }
 
-/* ── Tech Badge ────────────────────────────────── */
-.tech-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  background: var(--accent-light);
-  border: 1px solid #bfdbfe;
-  border-radius: 9999px;
-  font-size: 0.7rem;
-  font-family: 'Inter', sans-serif;
-  color: var(--accent);
-  font-weight: 500;
-  transition: all 0.15s ease;
+@keyframes sky-wing {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(-0.35); }
 }
 
-.tech-badge:hover {
-  background: #dbeafe;
-  border-color: #93c5fd;
+@media (prefers-reduced-motion: reduce) {
+  .sky-star { animation: none; opacity: 0.7; }
+  .sky-shooting, .sky-wing { animation: none; }
+  .sky-birds { animation: none; transform: translate(46vw, 0); }
 }
 
-/* ── Gradient Text (resolved to plain colors) ─── */
-.text-gradient-cyan {
-  color: var(--accent) !important;
-  background: none !important;
-  -webkit-text-fill-color: var(--accent) !important;
+/* The 3D town in Research (see ResearchTown.jsx): its edges fade out, and labels rise into place. */
+.town-canvas {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 10%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 10%, #000 92%, transparent);
+  mask-composite: intersect;
 }
+.town-label { animation: town-label 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards; }
+@keyframes town-label { from { opacity: 0; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .town-label { animation: none; } }
 
-.text-gradient-purple {
-  color: #7c3aed !important;
-  background: none !important;
-  -webkit-text-fill-color: #7c3aed !important;
-}
-
-/* ── Scrollbar ─────────────────────────────────── */
-::-webkit-scrollbar       { width: 5px; }
-::-webkit-scrollbar-track { background: #f3f4f6; }
-::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
-
-/* ── Selection ─────────────────────────────────── */
-::selection { background: #dbeafe; color: #1e3a8a; }
-
-/* ── Loading spinner ───────────────────────────── */
-.spinner {
-  border-top-color: var(--accent);
-  border-right-color: transparent;
-  border-bottom-color: #93c5fd;
-  border-left-color: transparent;
-}
-
-/* ── Scroll indicator ──────────────────────────── */
-.mouse {
-  width: 24px;
-  animation: mouseFloat 2.5s ease-in-out infinite;
-  opacity: 0.4;
-  filter: none;
-}
-
-@keyframes mouseFloat {
-  0%, 100% { transform: translateY(0); opacity: 0.4; }
-  50%       { transform: translateY(-8px); opacity: 0.65; }
+/* Printing or saving as PDF shows everything, including parts not scrolled to yet. */
+@media print {
+  main *,
+  footer * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
 }

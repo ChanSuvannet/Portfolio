@@ -3,31 +3,114 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/gif" href="/gif.gif" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chan Suvannet | Software Engineer Portfolio</title>
+  <meta name="theme-color" content="#ffffff" />
+  <!-- Set light or dark before the page paints, so it never flashes the wrong one -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#1b1a1a" : "#ffffff";
+    })();
+  </script>
+  <!-- Loading page: shows at once, before the rest of the site arrives (script at the top of the body) -->
+  <style>
+    #loader { position: fixed; inset: 0; z-index: 100; color: #1b1a1a; }
+    .dark #loader { color: #f5f3f2; }
+    #loader b { position: absolute; inset: 0; background: #ffffff; }
+    .dark #loader b { background: #1b1a1a; }
+    #loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+  <link rel="preload" as="image" fetchpriority="high" imagesrcset="https://res.cloudinary.com/doa4oilk1/images/f_auto,q_auto,w_480/v1798172701/IMG_1325_tsooge/chan-suvannet.jpg 480w, https://res.cloudinary.com/doa4oilk1/images/f_auto,q_auto,w_800/v1798172701/IMG_1325_tsooge/chan-suvannet.jpg 800w, https://res.cloudinary.com/doa4oilk1/images/f_auto,q_auto,w_1086/v1798172701/IMG_1325_tsooge/chan-suvannet.jpg 1086w" imagesizes="(min-width: 1152px) 448px, (min-width: 768px) 40vw, 90vw" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Loads beside the page, so a slow font never delays the loading page -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600&display=swap" /></noscript>
+  <title>Chan Suvannet | AI &amp; Software Engineer in Cambodia</title>
+  <link rel="canonical" href="https://chan-suvannet-portfolio.vercel.app/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="description"
-    content="Explore the portfolio of Chan Suvannet – a passionate full-stack developer with expertise in NestJS, Next.js, Angular, and scalable systems.">
+    content="Chan Suvannet is an AI &amp; Software Engineer in Phnom Penh, Cambodia, building AI tools, web systems and backend services. See projects, research and contact.">
   <meta name="keywords"
-    content="Chan Suvannet, ចាន់ សុវ៉ាន់ណេត, Portfolio, Software Engineer, Full-Stack Developer, Cambodia, NestJS, Next.js, Angular, Flutter">
+    content="Chan Suvannet, ចាន់ សុវ៉ាន់ណេត, Portfolio, AI Engineer, Software Engineer, Full-Stack Developer, Cambodia, NestJS, Next.js, Angular, Flutter">
   <meta name="author" content="Chan Suvannet">
   <meta name="google-site-verification" content="V1ByvWziIkDFWKJLe-75vJnw4oUFj2qYp_1mOHUNNRk" />
   <!-- Open Graph -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Chan Suvannet">
   <meta property="og:url" content="https://chan-suvannet-portfolio.vercel.app/">
-  <meta property="og:title" content="Chan Suvannet | Full-Stack Engineer">
-  <meta property="og:description" content="Discover real-world projects in web, mobile, and cloud infrastructure.">
-  <meta property="og:image" content="https://chan-suvannet-portfolio.vercel.app/preview.png">
+  <meta property="og:title" content="Chan Suvannet | AI &amp; Software Engineer in Cambodia">
+  <meta property="og:description" content="Chan Suvannet is an AI &amp; Software Engineer in Phnom Penh, Cambodia, building AI tools, web systems and backend services. See projects, research and contact.">
+  <meta property="og:image" content="https://res.cloudinary.com/doa4oilk1/image/upload/c_pad,g_east,w_1200,h_630,b_rgb:1b1a1a/co_rgb:f5f3f2,l_text:Arial_72_bold:Chan%20Suvannet/fl_layer_apply,g_west,x_80,y_-30/co_rgb:beb8b5,l_text:Arial_36:AI%20%26%20Software%20Engineer/fl_layer_apply,g_west,x_80,y_40/q_auto,f_jpg/v1798172701/IMG_1325_tsooge.png">
+  <meta property="og:image:alt" content="Portrait of Chan Suvannet, AI &amp; Software Engineer">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://chan-suvannet-portfolio.vercel.app/">
-  <meta name="twitter:title" content="Chan Suvannet | Full-Stack Engineer">
-  <meta name="twitter:description" content="Explore Chan Suvannet's portfolio built with modern web tech.">
-  <meta name="twitter:image" content="https://chan-suvannet-portfolio.vercel.app/preview.png">
+  <meta name="twitter:title" content="Chan Suvannet | AI &amp; Software Engineer in Cambodia">
+  <meta name="twitter:description" content="Chan Suvannet is an AI &amp; Software Engineer in Phnom Penh, Cambodia, building AI tools, web systems and backend services. See projects, research and contact.">
+  <meta name="twitter:image" content="https://res.cloudinary.com/doa4oilk1/image/upload/c_pad,g_east,w_1200,h_630,b_rgb:1b1a1a/co_rgb:f5f3f2,l_text:Arial_72_bold:Chan%20Suvannet/fl_layer_apply,g_west,x_80,y_-30/co_rgb:beb8b5,l_text:Arial_36:AI%20%26%20Software%20Engineer/fl_layer_apply,g_west,x_80,y_40/q_auto,f_jpg/v1798172701/IMG_1325_tsooge.png">
+  <meta name="twitter:image:alt" content="Portrait of Chan Suvannet, AI &amp; Software Engineer">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="src/assets/logo/portfolio.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Tells Google who this site is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://chan-suvannet-portfolio.vercel.app/#website",
+        "url": "https://chan-suvannet-portfolio.vercel.app/",
+        "name": "Chan Suvannet",
+        "alternateName": "ចាន់ សុវ៉ាន់ណេត",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://chan-suvannet-portfolio.vercel.app/#page",
+        "url": "https://chan-suvannet-portfolio.vercel.app/",
+        "name": "Chan Suvannet | AI & Software Engineer in Cambodia",
+        "isPartOf": { "@id": "https://chan-suvannet-portfolio.vercel.app/#website" },
+        "mainEntity": { "@id": "https://chan-suvannet-portfolio.vercel.app/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://chan-suvannet-portfolio.vercel.app/#person",
+        "name": "Chan Suvannet",
+        "givenName": "Suvannet",
+        "familyName": "Chan",
+        "alternateName": ["Suvannet Chan", "ចាន់ សុវ៉ាន់ណេត"],
+        "url": "https://chan-suvannet-portfolio.vercel.app/",
+        "image": "https://res.cloudinary.com/doa4oilk1/images/f_auto,q_auto,w_1200/v1798172701/IMG_1325_tsooge/chan-suvannet.jpg",
+        "jobTitle": "AI & Software Engineer",
+        "description": "AI & Software Engineer in Phnom Penh, Cambodia, building AI tools, web systems and backend services.",
+        "worksFor": {
+          "@type": "GovernmentOrganization",
+          "name": "Ministry of Land Management, Urban Planning and Construction",
+          "url": "https://mlmupc.gov.kh"
+        },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Institute of Technology of Cambodia" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Phnom Penh", "addressCountry": "KH" },
+        "knowsLanguage": ["km", "en", "fr"],
+        "knowsAbout": ["Artificial intelligence", "Software engineering", "Explainable AI", "Retrieval-augmented generation", "NestJS", "Angular", "Next.js", "DevOps"],
+        "sameAs": [
+          "https://www.linkedin.com/in/chan-suvannet-63865224a/",
+          "https://github.com/ChanSuvannet",
+          "https://t.me/chan_suvannet",
+          "https://www.youtube.com/channel/UC-nQ5Fjw3HO98Bzaa5lGb0g"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6664451440109565"
@@ -37,7 +120,138 @@
 
 
 <body>
-  <div id="root"></div>
+  <div id="loader" role="status" aria-label="Loading"><b></b><canvas></canvas></div>
+  <script>
+    // Stars gather into the letters CS and a light runs along them until the site is ready.
+    // Then src/utils/loader.js calls leave(), and they fly to their places in the home sky.
+    window.loader = (() => {
+      const LETTERS = [
+        "M218 190 A 82 114 0 1 0 218 322",
+        "M434 186 C 420 154, 392 142, 366 142 C 328 142, 302 164, 302 198 C 302 272, 438 240, 438 314 C 438 350, 408 370, 368 370 C 336 370, 308 356, 296 324",
+      ];
+      const STARS = 84, GATHER = 700, LEAVE = 1000, REACH = 36; // REACH: how close two stars must be to link up
+      const box = document.getElementById("loader");
+      const canvas = box.querySelector("canvas");
+      const pen = canvas.getContext("2d");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const random = (i, n) => Math.abs(Math.sin(i * 12.9898 + n) * 43758.5453) % 1;
+      const mix = (a, b, t) => a + (b - a) * t;
+      const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+      document.documentElement.classList.add("loading");
+      // Seen a moment ago in this tab? Then start with the letters already drawn.
+      let seen = false;
+      try { seen = sessionStorage.getItem("loaded"); sessionStorage.setItem("loaded", "1"); } catch (e) { /* storage blocked */ }
+
+      // Places along both letters, on alternate sides of the stroke, measured from the middle.
+      const paths = LETTERS.map((d) => {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        return { path, length: path.getTotalLength() };
+      });
+      const total = paths[0].length + paths[1].length;
+      const inC = Math.round((STARS * paths[0].length) / total);
+      const places = Array.from({ length: STARS }, (_, i) => {
+        const { path, length } = paths[i < inC ? 0 : 1];
+        const along = (i < inC ? i / (inC - 1) : (i - inC) / (STARS - inC - 1)) * (length - 1);
+        const a = path.getPointAtLength(along), b = path.getPointAtLength(along + 1);
+        const side = i % 2 ? 13 : -13;
+        return { x: a.x - (b.y - a.y) * side - 281, y: a.y + (b.x - a.x) * side - 256 };
+      });
+
+      let width, height, born, left, goals, gatheredNow, goneNow;
+      const gathered = new Promise((resolve) => { gatheredNow = resolve; });
+      const gone = new Promise((resolve) => { goneNow = resolve; });
+
+      const draw = (now) => {
+        born ??= seen ? now - 1000 : now;
+        const age = now - born;
+        if (width !== innerWidth || height !== innerHeight) {
+          width = innerWidth; height = innerHeight;
+          const sharp = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = width * sharp; canvas.height = height * sharp;
+          pen.setTransform(sharp, 0, 0, sharp, (width / 2) * sharp, (height / 2) * sharp);
+          pen.fillStyle = pen.strokeStyle = getComputedStyle(box).color;
+        }
+        pen.clearRect(-width / 2, -height / 2, width, height);
+
+        const scale = Math.min(320, width * 0.62) / 362;
+        const light = age < 650 || still ? -99 : (((age - 650) / 850) % 1) * (STARS + 16);
+        const stars = places.map((place, i) => {
+          const inward = still ? 1 : ease((age - random(i, 7) * 280) / GATHER);
+          const outward = left ? ease((now - left - random(i, 8) * 200) / (LEAVE - 200)) : 0;
+          let x = mix((random(i, 1) - 0.5) * width, place.x * scale, inward);
+          let y = mix((random(i, 2) - 0.5) * height, place.y * scale, inward);
+          if (outward) { x = mix(x, goals[i].x, outward); y = mix(y, goals[i].y, outward); }
+          const turn = (Math.sin(Math.PI * inward) + Math.sin(Math.PI * outward)) * 0.45; // a gentle spiral
+          const behind = light - i;
+          const lit = (behind < 0 ? Math.exp(behind) : Math.exp(-behind / 7)) * (1 - outward);
+          return {
+            x: x * Math.cos(turn) - y * Math.sin(turn), y: x * Math.sin(turn) + y * Math.cos(turn), lit,
+            shown: Math.min(1, still ? 1 : age / 200) * mix(0.9, left ? goals[i].shown : 1, outward),
+            size: mix(1 + random(i, 3) * 0.9, 1.9, inward * (1 - outward)),
+          };
+        });
+
+        const reach = REACH * scale;
+        stars.forEach((a, i) => {
+          for (let k = i + 1; k < STARS; k++) {
+            const b = stars[k], gap = Math.hypot(a.x - b.x, a.y - b.y);
+            if (gap > reach) continue;
+            pen.globalAlpha = Math.min(1, (reach - gap) / 5) * Math.min(a.shown, b.shown) * (0.32 + 0.6 * Math.max(a.lit, b.lit));
+            pen.beginPath(); pen.moveTo(a.x, a.y); pen.lineTo(b.x, b.y); pen.stroke();
+          }
+        });
+        stars.forEach(({ x, y, lit, shown, size }) => {
+          const dot = (radius, alpha) => { pen.globalAlpha = alpha; pen.beginPath(); pen.arc(x, y, radius, 0, 7); pen.fill(); };
+          if (lit > 0.05) dot(size + 8 * lit, 0.16 * lit);
+          dot(size + 1.6 * lit, shown);
+        });
+
+        if (still || age > 1250) gatheredNow();
+        if (left && now - left > LEAVE) goneNow();
+        else if (box.isConnected) requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+
+      // Fly to the given places on the screen, or out past the edges when there are none.
+      const leave = (sky) => {
+        goals = places.map((place, i) => {
+          if (sky.length) { const { x, y, shown } = sky[i % sky.length]; return { x: x - width / 2, y: y - height / 2, shown }; }
+          const angle = Math.atan2(place.y, place.x), far = Math.max(width, height) * (0.45 + random(i, 5) * 0.35);
+          return { x: Math.cos(angle) * far, y: Math.sin(angle) * far, shown: 0 };
+        });
+        left = performance.now();
+        return gone;
+      };
+
+      return { box, still, gathered, leave };
+    })();
+  </script>
+  <div id="root">
+    <!-- For search engines and browsers without JavaScript. React replaces it when the page starts. -->
+    <div id="summary" class="sr-only">
+      <h1>Chan Suvannet (ចាន់ សុវ៉ាន់ណេត)</h1>
+      <p>AI &amp; Software Engineer in Phnom Penh, Cambodia, building AI-powered tools, scalable web systems and reliable backend services.</p>
+      <h2>Experience</h2>
+      <p>Software Engineer, Digital Transformation, at the Ministry of Land Management, Urban Planning and Construction. Before that, CamCyber Digital Tech Team and the Ministry of Public Works and Transport.</p>
+      <h2>Research</h2>
+      <p>Towards an Explainable Geospatial AI Framework for Land Valuation and Urban Planning Decision Support in Cambodia.</p>
+      <h2>Projects</h2>
+      <p>AI Assistant, AI News Scraping, Gold Agent, Document Management System, CoinXplorer, RSA English Practice and File Service System.</p>
+      <h2>Education</h2>
+      <p>Bachelor of Engineering, Institute of Technology of Cambodia, 2026.</p>
+      <h2>Contact</h2>
+      <p>
+        <a href="https://www.linkedin.com/in/chan-suvannet-63865224a/">Chan Suvannet on LinkedIn</a>,
+        <a href="https://github.com/ChanSuvannet">GitHub</a>,
+        <a href="https://t.me/chan_suvannet">Telegram</a> and
+        <a href="https://www.youtube.com/channel/UC-nQ5Fjw3HO98Bzaa5lGb0g">YouTube</a>.
+      </p>
+    </div>
+    <noscript>
+      <style>#loader { display: none; } #summary { position: static; width: auto; height: auto; margin: 0 auto; max-width: 40rem; padding: 2rem 1.25rem; clip: auto; overflow: visible; white-space: normal; }</style>
+    </noscript>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

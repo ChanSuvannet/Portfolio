@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <style>
+    .tile { fill: #1b1a1a; }
+    .letters { fill: none; stroke: #ffffff; stroke-width: 42; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f5f3f2; }
+      .letters { stroke: #1b1a1a; }
+    }
+  </style>
+  <rect class="tile" width="512" height="512" rx="96" />
+  <path class="letters" d="M218 190 A 82 114 0 1 0 218 322 M434 186 C 420 154, 392 142, 366 142 C 328 142, 302 164, 302 198 C 302 272, 438 240, 438 314 C 438 350, 408 370, 368 370 C 336 370, 308 356, 296 324" />
+</svg>

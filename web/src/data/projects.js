@@ -1,98 +1,58 @@
-import AMTImage from "../assets/projects/amt.png";
-import CCNImage from "../assets/projects/ccn.png";
-import DmsImage from "../assets/projects/dms.png";
-import MMEImage from "../assets/projects/mme.png";
-import TDMSImage from "../assets/projects/tdms.png";
-import FileServiceImage from "../assets/projects/file_service.png";
-import CoinXplorerImage from "../assets/projects/coin.png";
+import AMTImage from "../assets/projects/amt.webp";
+import CCNImage from "../assets/projects/ccn.webp";
+import DmsImage from "../assets/projects/dms.webp";
+import MMEImage from "../assets/projects/mme.webp";
+import TDMSImage from "../assets/projects/tdms.webp";
+import CoinXplorerImage from "../assets/projects/coinxplorer.webp";
+import RsaEnglishImage from "../assets/projects/rsa_english.webp";
+import { assistantArchitecture } from "./architectures/assistant";
+import { fileServiceArchitecture } from "./architectures/fileService";
+import { goldAgentArchitecture } from "./architectures/goldAgent";
+import { newsArchitecture } from "./architectures/news";
 
-export const projectsData = [
+// Grouped by category. The order here is the order in each tab.
+const projects = [
   {
-    id: 1,
-    title: "Technical Document Management System",
+    id: 10,
+    title: "AI Assistant",
     description:
-      "Built an internal document management platform with role-based access control, enabling teams to organize files by subject and category, pin priority documents, and manage project publication workflows efficiently.",
-    category: "Application",
-    technologies: ["PHP", "Laravel", "Angular", "MySQL"],
-    status: "Completed",
-    image: TDMSImage,
-    className: "md:col-span-1",
-    link: "https://mpwt-gdt.info/#/auth/login",
-    accent: "from-cyan-500 to-blue-500",
-    glow: "rgba(6,182,212,0.2)",
+      "Answers citizens' questions about land and construction services, in Khmer or English. It searches the ministry's official documents, answers only from what it finds, and names the document and page. If the documents have no answer, it says which office to ask.",
+    category: "AI",
+    status: "Team project",
+    technologies: ["Python", "FastAPI", "Gemini", "FAISS", "RAG", "Docker"],
+    architecture: assistantArchitecture,
   },
   {
-    id: 2,
-    title: "Document Management System",
+    id: 11,
+    title: "AI News Scraping",
     description:
-      "Enterprise-grade document management system featuring review and approval workflows, intelligent task assignment with role-based permissions, real-time collaboration via WebSocket, and automated one-click PDF export.",
-    category: "Application",
-    technologies: ["NestJS", "Angular", "PostgreSQL", "Docker"],
-    status: "Completed",
-    image: DmsImage,
-    className: "md:col-span-2",
-    documentation:
-      "https://skitter-agenda-833.notion.site/Document-Management-System-21e07e0faa4e81059015c853045da6f1",
-    link: "https://dms.uat.camcyber.com/#/auth",
-    accent: "from-purple-500 to-pink-500",
-    glow: "rgba(139,92,246,0.2)",
-  },
-  {
-    id: 3,
-    title: "Cambodian Council of Nurses (CCN) System",
-    description:
-      "Full-stack registry platform for the Cambodian Council of Nurses supporting license application processing, automated renewal workflows, inter-institution transfer management, training tracking, and QR code credential verification.",
-    category: "Application",
-    technologies: ["Nuxt", "Angular", "NestJS", "PostgreSQL"],
-    status: "Completed",
-    image: CCNImage,
-    className: "md:col-span-2",
-    link: "https://app.ccn.gov.kh/",
-    accent: "from-emerald-400 to-teal-500",
-    glow: "rgba(16,185,129,0.2)",
-  },
-  {
-    id: 4,
-    title: "ប្រព័ន្ធចុះលេខលិខិតចេញរ៉ែ (DRS)",
-    description:
-      "Government document registration system automating letter-numbering workflows, tracking document status across departments, enabling inter-agency document forwarding, and providing QR code-based document retrieval and verification.",
-    category: "Application",
-    technologies: ["Nuxt", "Angular", "NestJS", "PostgreSQL"],
-    status: "Completed",
-    image: MMEImage,
-    className: "md:col-span-1",
-    link: "https://drs.mme.gov.kh/#/auth/sign-in",
-    accent: "from-amber-400 to-orange-500",
-    glow: "rgba(245,158,11,0.2)",
-  },
-  {
-    id: 5,
-    title: "សមាគមសិស្ស-និស្សិត អ.ម.ត (AMT)",
-    description:
-      "Student association management platform supporting new member registration, scholarship application workflows, member record review and approval, and administrative data management for a university student organization.",
-    category: "Application",
+      "Collects articles from news sites, keeps the ones about the ministry, and marks each as positive, neutral or negative. The media team writes up the most important stories, and a leader must approve each one before it goes on the ministry website.",
+    category: "AI",
+    status: "Team project",
     technologies: ["NestJS", "Angular", "PostgreSQL"],
-    status: "Completed",
-    image: AMTImage,
-    className: "md:col-span-1",
-    link: "https://amt.uat.camcyber.com/#/auth",
-    accent: "from-rose-400 to-pink-600",
-    glow: "rgba(244,63,94,0.2)",
+    architecture: newsArchitecture,
   },
   {
-    id: 6,
-    title: "File Service System",
+    id: 8,
+    title: "Gold Agent",
     description:
-      "A scalable open-source File Service platform built with Golang Fiber, Next.js, PostgreSQL, Redis, and Docker. Supports project-based file management, folder organization, secure public/private file access, external API integration, drag-and-drop uploads, and enterprise-ready architecture for high-performance file storage systems.",
+      "Watches gold news every 15 minutes and major US economic events every minute. It scores each item, removes repeats, and uses Llama 3.3 70B to explain what the news could mean for the gold price. It sends a Telegram alert only when the AI is confident enough.",
+    category: "AI",
+    status: "Personal project",
+    technologies: ["Python", "FastAPI", "Llama 3.3 (Groq)", "PostgreSQL", "Redis", "Docker"],
+    architecture: goldAgentArchitecture,
+  },
+  {
+    id: 9,
+    title: "RSA English Practice",
+    description:
+      "Free English course for Cambodia's Royal School of Administration entrance exam, from B1 to C2. It has 3,200 words with Khmer meanings, 60 grammar topics, 200 reading passages and 14 full practice papers, plus learner accounts and progress tracking.",
     category: "Open Source",
-    technologies: ["Golang", "Next.js", " PostgreSQL", "Redis", "Docker"],
-    status: "Completed",
-    image: FileServiceImage,
-    className: "md:col-span-1",
-    link: "https://github.com/ChanSuvannet/file-service",
-
-    accent: "from-rose-400 to-pink-600",
-    glow: "rgba(244,63,94,0.2)",
+    technologies: ["Next.js", "React", "TypeScript", "PostgreSQL"],
+    status: "Live",
+    image: RsaEnglishImage,
+    link: "https://rsa-english-practice.vercel.app",
+    githubLink: "https://github.com/ChanSuvannet/rsa-english-practice",
   },
   {
     id: 7,
@@ -103,10 +63,87 @@ export const projectsData = [
     technologies: ["Flutter", "Dart", "CoinGecko API"],
     status: "Completed",
     image: CoinXplorerImage,
-    className: "md:col-span-1",
     link: "https://www.figma.com/proto/UACZGroiQhOEURJsMSTY0m/flutter-Project?node-id=28-1248&p=f&t=YuO8ZLDxdjzCou82-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=28%3A1248&show-proto-sidebar=1",
-    accent: "from-rose-400 to-pink-600",
     githubLink: "https://github.com/ChanSuvannet/CoinXplorer",
-    glow: "rgba(244,63,94,0.2)",
+  },
+  {
+    id: 6,
+    title: "File Service System",
+    description:
+      "One place to store and serve files for many projects, hosted on your own server. It has public and private links, nested folders, drag-and-drop uploads, project roles, and an API so other systems can upload files too.",
+    category: "Open Source",
+    status: "Completed",
+    technologies: ["Go", "Fiber", "Next.js", "PostgreSQL", "Redis", "Nginx", "Docker"],
+    architecture: fileServiceArchitecture,
+    // The repository is private, so visitors get "not found". When it is public, add:
+    // link: "https://github.com/ChanSuvannet/file-service",
+  },
+  {
+    id: 2,
+    title: "Document Management System",
+    description:
+      "Enterprise-grade document management system featuring review and approval workflows, intelligent task assignment with role-based permissions, real-time collaboration via WebSocket, and automated one-click PDF export.",
+    category: "Application",
+    technologies: ["NestJS", "Angular", "PostgreSQL", "Docker"],
+    status: "Completed",
+    image: DmsImage,
+    documentation:
+      "https://skitter-agenda-833.notion.site/Document-Management-System-21e07e0faa4e81059015c853045da6f1",
+    link: "https://dms.uat.camcyber.com/#/auth",
+  },
+  {
+    id: 1,
+    title: "Technical Document Management System",
+    description:
+      "Built an internal document management platform with role-based access control, enabling teams to organize files by subject and category, pin priority documents, and manage project publication workflows efficiently.",
+    category: "Application",
+    technologies: ["PHP", "Laravel", "Angular", "MySQL"],
+    status: "Completed",
+    image: TDMSImage,
+    link: "https://mpwt-gdt.info/#/auth/login",
+  },
+  {
+    id: 3,
+    title: "Cambodian Council of Nurses (CCN) System",
+    description:
+      "Full-stack registry platform for the Cambodian Council of Nurses supporting license application processing, automated renewal workflows, inter-institution transfer management, training tracking, and QR code credential verification.",
+    category: "Application",
+    technologies: ["Nuxt", "Angular", "NestJS", "PostgreSQL"],
+    status: "Completed",
+    image: CCNImage,
+    link: "https://app.ccn.gov.kh/",
+  },
+  {
+    id: 4,
+    title: "ប្រព័ន្ធចុះលេខលិខិតចេញរ៉ែ (DRS)",
+    description:
+      "Government document registration system automating letter-numbering workflows, tracking document status across departments, enabling inter-agency document forwarding, and providing QR code-based document retrieval and verification.",
+    category: "Application",
+    technologies: ["Nuxt", "Angular", "NestJS", "PostgreSQL"],
+    status: "Completed",
+    image: MMEImage,
+    link: "https://drs.mme.gov.kh/#/auth/sign-in",
+  },
+  {
+    id: 5,
+    title: "សមាគមសិស្ស-និស្សិត អ.ម.ត (AMT)",
+    description:
+      "Student association management platform supporting new member registration, scholarship application workflows, member record review and approval, and administrative data management for a university student organization.",
+    category: "Application",
+    technologies: ["NestJS", "Angular", "PostgreSQL"],
+    status: "Completed",
+    image: AMTImage,
+    // This site answers with a server error (502). When it works again, add:
+    // link: "https://amt.uat.camcyber.com/#/auth",
   },
 ];
+
+// "All Projects" opens with these: AI Assistant, Document Management System and CoinXplorer.
+const openingIds = [10, 2, 7];
+
+export const projectsData = [
+  ...openingIds.map((id) => projects.find((project) => project.id === id)),
+  ...projects.filter(({ id }) => !openingIds.includes(id)),
+];
+
+export const projectsIn = (category) => projects.filter((project) => project.category === category);

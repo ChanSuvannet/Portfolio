@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://chan-suvannet-portfolio.vercel.app/</loc>
-        <priority>1.0</priority>
-    </url>
-    <url>
-        <loc>https://chan-suvannet-portfolio.vercel.app/#projects</loc>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://chan-suvannet-portfolio.vercel.app/#about</loc>
-        <priority>0.7</priority>
+        <lastmod>2026-12-25</lastmod>
+        <image:image>
+            <image:loc>https://res.cloudinary.com/doa4oilk1/images/f_auto,q_auto,w_1200/v1798172701/IMG_1325_tsooge/chan-suvannet.jpg</image:loc>
+        </image:image>
     </url>
 </urlset>

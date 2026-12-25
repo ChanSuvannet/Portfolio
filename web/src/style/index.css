@@ -3,3 +3,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-ink;
+  }
+
+  ::selection {
+    @apply bg-ink text-page;
+  }
+}
+
+@layer components {
+  /* An icon that springs up when its link (class "group/link") is hovered. */
+  .icon-lift {
+    @apply motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.8,0.64,1)] motion-safe:group-hover/link:-translate-y-1 motion-safe:group-hover/link:-rotate-6;
+  }
+}

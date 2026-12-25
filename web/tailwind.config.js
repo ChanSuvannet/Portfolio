@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -11,6 +12,13 @@ export default {
         'max-980': {'min': '601px', 'max': '980px'},
       },
       colors: {
+        // Light and dark values live in src/style/App.css
+        page:    'rgb(var(--page) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        line:    'rgb(var(--line) / <alpha-value>)',
+        ink:     'rgb(var(--ink) / <alpha-value>)',
+        muted:   'rgb(var(--muted) / <alpha-value>)',
+        subtle:  'rgb(var(--subtle) / <alpha-value>)',
         'cyber': {
           50:  '#e0f8ff',
           100: '#b3efff',
@@ -99,6 +107,7 @@ export default {
         xs: '2px',
       },
       fontFamily: {
+        sans: ['Inter', 'Noto Sans Khmer', 'system-ui', 'sans-serif'],
         mono: ['Fira Code', 'monospace'],
       },
     },

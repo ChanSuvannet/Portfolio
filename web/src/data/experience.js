@@ -1,4 +1,20 @@
+import MlmupcLogo from "../assets/branch/mlmupc.webp";
+
 export const experienceData = [
+  {
+    id: 3,
+    current: true, // also shown in the footer
+    company: "Ministry of Land Management, Urban Planning and Construction",
+    position: "Software Engineer, Digital Transformation — Full Time",
+    logo: MlmupcLogo,
+    duration: "February 2026 – Present",
+    website: "https://mlmupc.gov.kh",
+    achievements: [
+      "Build the ministry's website and content management system for news, laws and services",
+      "Integrate AI into public services, including a citizen assistant and news review",
+      "Manage Docker deployments, servers and security updates for test and production",
+    ],
+  },
   {
     id: 1,
     company: "CamCyber Digital Tech Team",
@@ -6,26 +22,10 @@ export const experienceData = [
     logo: "https://www.camcyber.com/assets/img/camcyber.png",
     duration: "November 2023 – January 2026",
     website: "https://www.camcyber.com",
-    color: "from-purple-500 to-pink-500",
-    glow: "rgba(139,92,246,0.2)",
     achievements: [
-      "Designed and delivered scalable full-stack applications serving 20K+ users using Angular, NestJS, Laravel, and PostgreSQL/MySQL in production environments",
-      "Integrated enterprise-grade services including jsreport for dynamic PDF generation, WebSocket for real-time features, and Keycloak for SSO authentication",
-      "Built responsive data-driven dashboards and user interfaces that improved product usability and operational efficiency across multiple client systems",
-      "Streamlined CI/CD pipelines using Git and DigitalOcean, improving deployment reliability and reducing release cycle time across development stages",
-    ],
-    technologies: [
-      "UML",
-      "Angular",
-      "NestJS",
-      "Laravel",
-      "PostgreSQL",
-      "MySQL",
-      "Docker",
-      "WebSocket",
-      "Keycloak",
-      "Git",
-      "DigitalOcean",
+      "Delivered full-stack applications serving 20K+ users with Angular, NestJS and Laravel",
+      "Integrated Keycloak single sign-on, real-time WebSocket features and PDF reporting",
+      "Built data dashboards and CI/CD pipelines for faster, more reliable releases",
     ],
   },
   {
@@ -35,21 +35,10 @@ export const experienceData = [
     logo: "https://res.cloudinary.com/doa4oilk1/image/upload/v1758032364/mpwt_pix3e7.png",
     duration: "June 2025 – October 2025",
     website: "https://www.mpwt.gov.kh/kh/home",
-    color: "from-cyan-500 to-blue-500",
-    glow: "rgba(6,182,212,0.2)",
     achievements: [
-      "Designed and developed a Document Management System to digitize administrative workflows and reduce reliance on paper-based processes across departments",
-      "Built review and approval workflows with role-based access control, real-time notifications via WebSocket, and task assignment tracking",
-      "Automated document generation as standardized PDF reports, ensuring compliance with official templates and reducing manual formatting effort",
-      "Enforced confidentiality controls and structured document-sharing policies across multiple organizational units",
-    ],
-    technologies: [
-      "Angular",
-      "NestJS",
-      "PostgreSQL",
-      "Docker",
-      "WebSocket",
-      "Resend",
+      "Built a Document Management System to reduce paper-based work across departments",
+      "Developed approval workflows with role-based access and real-time notifications",
+      "Automated official PDF reports and enforced confidential document sharing",
     ],
   },
 ];

@@ -1,261 +1,103 @@
-import { IconBooks, IconBriefcase, IconCertificate, IconMenu2, IconMichelinStarGreen, IconX } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "framer-motion";
-import React, { useEffect, useState } from "react";
-import { cn } from "../utils/cn.ts";
+import { IconMenu2, IconX } from "@tabler/icons-react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { useState } from "react";
+import { EASE, rise, stagger } from "../utils/motion";
+import { useActiveSection } from "../utils/useActiveSection";
+import ThemeToggle from "./ThemeToggle";
 
-const menuData = [
-  {
-    label: "About",
-    isMegaMenu: true,
-    subData: [
-      {
-        icon: <IconBooks className="w-4 h-4 text-blue-500" />,
-        title: "Education",
-        description: "Academic background & qualifications.",
-        href: "/#education",
-      },
-      {
-        icon: <IconMichelinStarGreen className="w-4 h-4 text-green-600" />,
-        title: "Volunteer",
-        description: "Community & social contributions.",
-        href: "/#volunteer",
-      },
-      {
-        icon: <IconBriefcase className="w-4 h-4 text-blue-500" />,
-        title: "Experience",
-        description: "Professional journey & roles.",
-        href: "/#experience",
-      },
-      {
-        icon: <IconCertificate className="w-4 h-4 text-amber-500" />,
-        title: "Certificates",
-        description: "Certifications & achievements.",
-        href: "/#certificates",
-      },
-    ],
-  },
-  { label: "Skills",       isMegaMenu: false, href: "/#skills"       },
-  { label: "Projects",     isMegaMenu: false, href: "/#projects"     },
-  { label: "Competitions", isMegaMenu: false, href: "/#competitions" },
+const links = [
+  { label: "About",      id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Research",   id: "research" },
+  { label: "Projects",   id: "projects" },
+  { label: "Videos",     id: "videos" },
+  { label: "Skills",     id: "skills" },
+  { label: "Education",  id: "education" },
+  { label: "Activities", id: "activities" },
 ];
 
 const Navigation = () => {
   const [open, setOpen] = useState(false);
-  const [showMegaMenu, setShowMegaMenu] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const handleItemClick = (label) => {
-    if (label === "About") {
-      setShowMegaMenu(v => !v);
-    } else {
-      setShowMegaMenu(false);
-      setOpen(false);
-    }
-  };
+  const close = () => setOpen(false);
+  const MenuIcon = open ? IconX : IconMenu2;
+  const active = useActiveSection();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-200",
-        scrolled
-          ? "bg-white border-b border-gray-200 shadow-sm"
-          : "bg-white/90 backdrop-blur-md"
-      )}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-page">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+        <a href="/#home" onClick={close} className="font-semibold tracking-tight">Chan Suvannet</a>
 
-          {/* Logo */}
-          <a href="/#home" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0">
-              <span className="text-white font-bold text-sm leading-none">CS</span>
-            </div>
-            <span className="font-semibold text-gray-900 text-sm hidden sm:block">
-              Chan<span className="text-blue-600">.</span>dev
-            </span>
-          </a>
-
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
-            {menuData.map((item, index) => (
-              <div key={index} className="relative">
-                {item.isMegaMenu ? (
-                  <>
-                    <button
-                      onClick={() => handleItemClick(item.label)}
-                      className={cn(
-                        "flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150",
-                        showMegaMenu
-                          ? "text-blue-600 bg-blue-50"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-                      )}
-                      aria-expanded={showMegaMenu}
-                    >
-                      {item.label}
-                      <motion.svg
-                        animate={{ rotate: showMegaMenu ? 180 : 0 }}
-                        transition={{ duration: 0.2 }}
-                        width="12" height="12" viewBox="0 0 20 20" fill="none"
-                        className="opacity-50"
-                      >
-                        <path d="M10 14.25C9.8125 14.25 9.65625 14.1875 9.5 14.0625L2.3125 7C2.03125 6.71875 2.03125 6.28125 2.3125 6C2.59375 5.71875 3.03125 5.71875 3.3125 6L10 12.5312L16.6875 5.9375C16.9688 5.65625 17.4062 5.65625 17.6875 5.9375C17.9688 6.21875 17.9688 6.65625 17.6875 6.9375L10.5 14C10.3437 14.1562 10.1875 14.25 10 14.25Z" fill="currentColor"/>
-                      </motion.svg>
-                    </button>
-
-                    <AnimatePresence>
-                      {showMegaMenu && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                          transition={{ duration: 0.15 }}
-                          className="absolute left-0 top-full mt-2 w-96 rounded-xl bg-white border border-gray-200 shadow-lg overflow-hidden"
-                        >
-                          <div className="p-2 grid grid-cols-2 gap-1">
-                            {item.subData.map((subItem, si) => (
-                              <a
-                                key={si}
-                                href={subItem.href}
-                                onClick={() => { setShowMegaMenu(false); setOpen(false); }}
-                                className="flex items-start gap-3 p-3 rounded-lg transition-colors hover:bg-gray-50 group"
-                              >
-                                <div className="flex-shrink-0 mt-0.5 p-1.5 rounded-lg bg-gray-100 group-hover:bg-blue-50 transition-colors">
-                                  {subItem.icon}
-                                </div>
-                                <div>
-                                  <p className="text-sm font-medium text-gray-900 group-hover:text-blue-600 transition-colors leading-snug">
-                                    {subItem.title}
-                                  </p>
-                                  <p className="text-xs text-gray-500 mt-0.5 leading-snug">{subItem.description}</p>
-                                </div>
-                              </a>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </>
-                ) : (
-                  <a
-                    href={item.href}
-                    onClick={() => handleItemClick(item.label)}
-                    className="px-3.5 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors duration-150"
-                  >
-                    {item.label}
-                  </a>
+        <div className="flex items-center gap-2 lg:gap-6">
+          <nav aria-label="Main" className="hidden gap-7 lg:flex">
+            {links.map(({ label, id }) => (
+              <a
+                key={id}
+                href={`/#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className={`relative py-2 text-sm transition-colors hover:text-ink ${active === id ? "text-ink" : "text-muted"}`}
+              >
+                {label}
+                {active === id && (
+                  <motion.span
+                    layoutId="nav-active"
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="absolute inset-x-0 bottom-0.5 h-px bg-ink"
+                  />
                 )}
-              </div>
+              </a>
             ))}
           </nav>
-
-          {/* CTA + hamburger */}
-          <div className="flex items-center gap-3">
-            <a
-              href="mailto:suvannetchan@gmail.com"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-            >
-              Get in Touch
-            </a>
-
-            <button
-              onClick={() => setOpen(!open)}
-              className="lg:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
-              aria-label={open ? "Close menu" : "Open menu"}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {open ? (
-                  <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <IconX className="w-5 h-5" />
-                  </motion.div>
-                ) : (
-                  <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <IconMenu2 className="w-5 h-5" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </button>
-          </div>
+          <ThemeToggle />
+          <a
+            href="/#contact"
+            onClick={close}
+            className="rounded bg-ink px-4 py-2 text-sm font-medium text-page transition hover:opacity-85 active:scale-[0.97]"
+          >
+            Contact
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="-mr-2 flex h-10 w-10 items-center justify-center rounded text-muted transition-colors hover:text-ink lg:hidden"
+          >
+            <MenuIcon className="h-5 w-5" stroke={1.5} aria-hidden="true" />
+          </button>
         </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="lg:hidden overflow-hidden"
-            >
-              <div className="py-3 border-t border-gray-100 bg-white">
-                {menuData.map((item, index) => (
-                  <div key={index}>
-                    {item.isMegaMenu ? (
-                      <>
-                        <button
-                          onClick={() => handleItemClick(item.label)}
-                          className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
-                        >
-                          {item.label}
-                          <motion.svg animate={{ rotate: showMegaMenu ? 180 : 0 }} width="12" height="12" viewBox="0 0 20 20" fill="none" className="opacity-50">
-                            <path d="M10 14.25C9.8125 14.25 9.65625 14.1875 9.5 14.0625L2.3125 7C2.03125 6.71875 2.03125 6.28125 2.3125 6C2.59375 5.71875 3.03125 5.71875 3.3125 6L10 12.5312L16.6875 5.9375C16.9688 5.65625 17.4062 5.65625 17.6875 5.9375C17.9688 6.21875 17.9688 6.65625 17.6875 6.9375L10.5 14C10.3437 14.1562 10.1875 14.25 10 14.25Z" fill="currentColor"/>
-                          </motion.svg>
-                        </button>
-                        <AnimatePresence>
-                          {showMegaMenu && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: "auto" }}
-                              exit={{ opacity: 0, height: 0 }}
-                              className="ml-4 pl-4 border-l-2 border-blue-100"
-                            >
-                              {item.subData.map((sub, si) => (
-                                <a
-                                  key={si}
-                                  href={sub.href}
-                                  onClick={() => { setOpen(false); setShowMegaMenu(false); }}
-                                  className="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 hover:text-blue-600 transition-colors"
-                                >
-                                  {sub.icon}
-                                  {sub.title}
-                                </a>
-                              ))}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </>
-                    ) : (
-                      <a
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="block px-4 py-3 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
-                      >
-                        {item.label}
-                      </a>
-                    )}
-                  </div>
-                ))}
-                <div className="px-4 pt-2 border-t border-gray-100 mt-2">
-                  <a
-                    href="mailto:suvannetchan@gmail.com"
-                    className="flex items-center justify-center w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-                  >
-                    Get in Touch
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 -bottom-px h-px origin-left bg-ink" />
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Main"
+            initial={{ height: 0 }}
+            animate={{ height: "auto" }}
+            exit={{ height: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className="overflow-hidden bg-page lg:hidden"
+          >
+            <motion.div
+              variants={stagger(0.045, 0.05)}
+              initial="hidden"
+              animate="shown"
+              className="border-t border-line px-5 py-3 sm:px-8"
+            >
+              {links.map(({ label, id }) => (
+                <motion.a key={id} variants={rise} href={`/#${id}`} onClick={close} className="block py-3 text-ink">{label}</motion.a>
+              ))}
+            </motion.div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
 
-export default React.memo(Navigation);
+export default Navigation;

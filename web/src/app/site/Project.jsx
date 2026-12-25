@@ -1,212 +1,118 @@
-import { IconBrandGithub, IconExternalLink, IconFilter } from "@tabler/icons-react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { projectsData } from "../../data/projects";
+import { AnimatePresence, motion } from "framer-motion";
+import { forwardRef, useState } from "react";
+import ArchitectureGraphic from "../../components/ArchitectureGraphic";
+import BeamReveal from "../../components/BeamReveal";
+import MovingArrow from "../../components/MovingArrow";
+import Reveal from "../../components/Reveal";
+import Section from "../../components/Section";
+import { projectsData, projectsIn } from "../../data/projects";
+import { EASE, rise, viewport } from "../../utils/motion";
 
-const filterCategories = [
-  { id: "all",         label: "All Projects", count: projectsData.length },
-  { id: "opensource",  label: "Open Source",  count: projectsData.filter(p => p.category === "Open Source").length },
-  { id: "application", label: "Applications", count: projectsData.filter(p => p.category === "Application").length },
+const FILTERS = [
+  { label: "All Projects", projects: projectsData, first: 3 },
+  { label: "AI",           projects: projectsIn("AI") },
+  { label: "Applications", projects: projectsIn("Application") },
+  { label: "Open Source",  projects: projectsIn("Open Source") },
 ];
 
-const FilterButton = ({ active, onClick, children, count }) => (
-  <button
-    onClick={onClick}
-    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150 ${
-      active
-        ? "text-white bg-blue-600 shadow-sm"
-        : "text-gray-600 bg-white border border-gray-200 hover:border-gray-300 hover:text-gray-900"
-    }`}
-  >
-    {children}
-    <span className={`text-xs px-1.5 py-0.5 rounded-full font-medium ${
-      active ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-500"
-    }`}>
-      {count}
-    </span>
-  </button>
+const ProjectLink = ({ href, label, title }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="group/link inline-flex items-center gap-1">
+    {label}<span className="sr-only">: {title}</span>
+    <MovingArrow />
+  </a>
 );
 
-const StatusBadge = ({ status }) => {
-  const cfg = {
-    Completed:      { cls: "bg-green-50 text-green-700 border-green-200",  dot: "bg-green-500"  },
-    "In Development": { cls: "bg-amber-50 text-amber-700 border-amber-200",  dot: "bg-amber-400"  },
-    Active:         { cls: "bg-blue-50  text-blue-700  border-blue-200",   dot: "bg-blue-500"   },
-  }[status] || { cls: "bg-gray-50 text-gray-600 border-gray-200", dot: "bg-gray-400" };
-
+const ProjectItem = forwardRef(function ProjectItem({ project }, ref) {
+  const { title, image, architecture, link, githubLink } = project;
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${cfg.cls}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
-      {status}
-    </span>
-  );
-};
-
-const ProjectCard = ({ project, index }) => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.15 });
-
-  return (
-    <motion.div
+    <motion.li
       ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.08, duration: 0.5 }}
-      className={`glass-card overflow-hidden ${project.className}`}
+      layout="position"
+      variants={rise}
+      initial="hidden"
+      whileInView="shown"
+      exit={{ opacity: 0, transition: { duration: 0.2 } }}
+      viewport={viewport}
+      transition={{ layout: { duration: 0.6, ease: EASE } }}
+      className={`group ${architecture ? "sm:col-span-2" : ""}`}
     >
-      {/* Image */}
-      <div className="relative h-44 overflow-hidden bg-gray-100">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-          <span className="px-2 py-0.5 rounded-md text-xs bg-white/90 text-gray-600 border border-gray-200 font-medium">
-            {project.category}
-          </span>
-          <StatusBadge status={project.status} />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-5">
-        <div className="h-0.5 w-10 rounded-full mb-3 bg-blue-500" />
-
-        <h3 className="text-sm font-semibold text-gray-900 mb-2 leading-snug line-clamp-2">
-          {project.title}
-        </h3>
-        <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-3">
-          {project.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.technologies.map((tech, i) => (
-            <span key={i} className="tech-badge">{tech}</span>
-          ))}
-        </div>
-
-        <div className="flex gap-2 pt-4 border-t border-gray-100">
-          <a
-            href={project.link || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-          >
-            <IconExternalLink className="w-3.5 h-3.5" />
-            View Project
-          </a>
-          {project.category === "Open Source" && (
-            <a
-              href={project?.githubLink || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 border border-gray-200 transition-all"
-            >
-              <IconBrandGithub className="w-4 h-4" />
+      <BeamReveal>
+        <div className="overflow-hidden rounded border border-line bg-surface">
+          {architecture && <ArchitectureGraphic architecture={architecture} />}
+          {image && (
+            <a {...(link && { href: link, target: "_blank", rel: "noopener noreferrer" })} tabIndex={-1} aria-hidden="true" className="block">
+              <img
+                src={image}
+                alt=""
+                loading="lazy"
+                className="aspect-[3/2] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transform-none"
+              />
             </a>
           )}
         </div>
-      </div>
-    </motion.div>
-  );
-};
+      </BeamReveal>
 
-const EmptyState = () => (
-  <div className="text-center py-20">
-    <div className="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4">
-      <IconFilter className="w-6 h-6 text-gray-400" />
-    </div>
-    <p className="text-gray-500 text-sm">No projects found for this filter.</p>
-  </div>
-);
-
-const ProfessionalProjectComponent = () => {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [showAll, setShowAll] = useState(false);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.1 });
-
-  const filteredProjects = projectsData.filter(p => {
-    if (activeFilter === "all")         return true;
-    if (activeFilter === "opensource")  return p.category === "Open Source";
-    if (activeFilter === "application") return p.category === "Application";
-    return true;
-  });
-  const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, 4);
-
-  return (
-    <section ref={ref} className="py-24 px-4 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <p className="section-subtitle mb-3">Projects</p>
-          <h2 className="section-title">
-            Featured <span className="text-gradient-cyan">Work</span>
-          </h2>
-        </motion.div>
-
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.15 }}
-          className="flex flex-wrap gap-3 mb-10"
-        >
-          {filterCategories.map(cat => (
-            <FilterButton
-              key={cat.id}
-              active={activeFilter === cat.id}
-              onClick={() => { setActiveFilter(cat.id); setShowAll(false); }}
-              count={cat.count}
-            >
-              {cat.label}
-            </FilterButton>
-          ))}
-        </motion.div>
-
-        {/* Grid */}
-        <AnimatePresence mode="wait">
-          {visibleProjects.length > 0 ? (
-            <motion.div
-              key={activeFilter}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8"
-            >
-              {visibleProjects.map((project, i) => (
-                <ProjectCard key={project.id} project={project} index={i} />
-              ))}
-            </motion.div>
-          ) : (
-            <EmptyState key="empty" />
-          )}
-        </AnimatePresence>
-
-        {/* Show more */}
-        {!showAll && filteredProjects.length > 4 && (
-          <div className="text-center">
-            <button
-              onClick={() => setShowAll(true)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-gray-700 bg-white border border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all shadow-sm"
-            >
-              Show all {filteredProjects.length} projects
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </div>
+      <div className="mt-5 max-w-3xl">
+        <p className="text-sm text-subtle">{project.category} · {project.status}</p>
+        <h3 className={`mt-1.5 font-semibold leading-snug tracking-tight ${architecture ? "text-2xl" : "text-lg"}`}>{title}</h3>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{project.description}</p>
+        <p className="mt-3 text-sm text-subtle">{project.technologies.map((t) => t.trim()).join(" · ")}</p>
+        {link && (
+          <p className="mt-4 flex gap-6 text-sm font-medium">
+            <ProjectLink href={link} label="View project" title={title} />
+            {githubLink && <ProjectLink href={githubLink} label="GitHub" title={title} />}
+          </p>
         )}
       </div>
-    </section>
+    </motion.li>
+  );
+});
+
+const Project = () => {
+  const [filter, setFilter] = useState(FILTERS[0]);
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? filter.projects : filter.projects.slice(0, filter.first);
+
+  return (
+    <Section id="projects" title="Projects">
+      <Reveal className="mb-8 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+        {FILTERS.map((f) => (
+          <button
+            key={f.label}
+            type="button"
+            aria-pressed={f === filter}
+            onClick={() => { setFilter(f); setShowAll(false); }}
+            className={`relative py-2 transition-colors ${f === filter ? "text-ink" : "text-subtle hover:text-ink"}`}
+          >
+            {f.label} <span className="tabular-nums text-subtle">{f.projects.length}</span>
+            {f === filter && (
+              <motion.span
+                layoutId="project-filter"
+                transition={{ duration: 0.5, ease: EASE }}
+                className="absolute inset-x-0 bottom-0 h-px bg-ink"
+              />
+            )}
+          </button>
+        ))}
+      </Reveal>
+
+      <ul className="relative grid grid-flow-row-dense gap-x-8 gap-y-14 sm:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {visible.map((project) => <ProjectItem key={project.id} project={project} />)}
+        </AnimatePresence>
+      </ul>
+
+      {visible.length < filter.projects.length && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mt-14 rounded border border-line px-6 py-3 text-sm font-medium transition hover:border-ink active:scale-[0.97]"
+        >
+          Show all {filter.projects.length} projects
+        </button>
+      )}
+    </Section>
   );
 };
 
-export default ProfessionalProjectComponent;
+export default Project;
